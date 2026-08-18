@@ -40,6 +40,19 @@ await page.goto('http://localhost:5180/', { waitUntil: 'domcontentloaded' });
 await check('boot lands on the main menu', 'Menu');
 await new Promise((r) => setTimeout(r, 700));
 
+// Build stamp in the footer: "A Tight 5 Game - v.0.1.YYYYMMDDHHmm"
+const footer = await page.evaluate(() => {
+  const scene = window.__game.scene.getScene('Menu');
+  const out = [];
+  (function walk(list) {
+    for (const o of list) { if (o.type === 'Text') out.push(o.text); if (o.list) walk(o.list); }
+  })(scene.children.list);
+  return out.find((t) => t.startsWith('A Tight 5 Game')) ?? null;
+});
+console.log('  footer:', footer);
+results.push(['menu shows the build version',
+              !!footer && /^A Tight 5 Game - v\.0\.1\.\d{12}$/.test(footer)]);
+
 await click(...MENU.settings);
 await check('SETTINGS opens', 'Settings');
 await click(...MENU.back);

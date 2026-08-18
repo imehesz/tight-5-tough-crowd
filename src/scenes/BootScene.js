@@ -20,6 +20,10 @@ export default class BootScene extends Phaser.Scene {
     this.load.json('venues', 'data/venues.json');
     this.load.json('config', 'data/config.json');
 
+    // Build stamp written by tools/stamp_version.js. Missing is not fatal --
+    // the menu falls back to a dev label.
+    this.load.text('version', 'version.txt');
+
     // Missing art must not break the boot -- CardView falls back to flat shapes.
     this.load.on('loaderror', (file) => console.warn('[boot] missing asset:', file.key));
     for (const key of ART_PNG) this.load.image(key, `assets/art/${key}.png`);

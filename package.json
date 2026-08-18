@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Tight 5: Tough Crowd - a turn-based comedy booking card game",
   "scripts": {
+    "predev": "node tools/stamp_version.js",
     "dev": "vite",
+    "prebuild": "node tools/stamp_version.js",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node test/sim.js 300",

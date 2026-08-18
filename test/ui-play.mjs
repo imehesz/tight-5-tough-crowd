@@ -65,6 +65,12 @@ await ev(`(s) => { const st = s.engine.state;
   s.refresh(); return true; }`);
 await new Promise((r) => setTimeout(r, 300));
 
+// Strip BOMBs again: The House draws during its turn and can pick up a fresh
+// one, which would cancel this play and make the assertion flaky.
+await ev(`(s) => { const foe = s.engine.state.players[1];
+  for (const b of foe.hand.filter(c => c.type === 'interrupt')) foe.hand.splice(foe.hand.indexOf(b), 1);
+  return true; }`);
+
 const up = await ev(`(s) => { const v = s.handViews.find(v => v.card.type === 'upgrade' && s.engine.canPlay(0, v.card));
   return v ? { name: v.card.name, x: v.x, y: v.y } : null; }`);
 if (up) {

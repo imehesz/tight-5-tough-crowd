@@ -20,6 +20,13 @@ npm run build      # static bundle in dist/
 Handy dev flag: `http://localhost:5180/?skipvenue` jumps straight into a match,
 skipping both the menu and the venue reveal.
 
+**Version:** the menu footer reads `A Tight 5 Game - v.0.1.YYYYMMDDHHmm`. The
+stamp is the local time the bundle was compiled, written to `public/version.txt`
+by `tools/stamp_version.js`, which the `predev` and `prebuild` npm hooks run
+automatically — so a shipped build carries one fixed number. The file is
+generated, so it is gitignored; the menu falls back to `0.1.dev` if it is absent.
+Bump the `BASE` constant in that script when 0.1 stops being true.
+
 **Screens:** `Boot` loads the shared assets, then `Menu` offers **PLAY /
 SETTINGS / ABOUT**. PLAY runs `MatchLoad`, which drafts the match and fetches
 only that deck's portraits, then `Venue` (the reveal) and `Game`. `GameOver`

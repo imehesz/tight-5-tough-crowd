@@ -28,7 +28,8 @@ export default class MenuScene extends Phaser.Scene {
       this.tweens.add({ targets: btn, alpha: 1, duration: 260, delay: 160 + i * 90 });
     });
 
-    this.add.text(W / 2, H - 26, 'A Tight 5 game', {
+    const version = (this.cache.text.get('version') || '').trim() || '0.1.dev';
+    this.add.text(W / 2, H - 26, `A Tight 5 Game - v.${version}`, {
       ...FONT.body, fontSize: '12px', color: COLORS.dim,
     }).setOrigin(0.5);
   }

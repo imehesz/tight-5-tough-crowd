@@ -12,3 +12,6 @@ requirements/
 # Scratch
 test/_dbg.mjs
 *.log
+
+# Written by tools/stamp_version.js at dev/build time.
+public/version.txt
