@@ -76,6 +76,35 @@ def punch_frame_window(im, thresh=42):
     return out
 
 
+def key_green(im):
+    """Knock out the chroma-key green backdrop the logo is generated on.
+
+    Asking the model for a transparent background yields a painted checkerboard,
+    so the logo is generated on flat green and keyed here instead. Also despills
+    the green fringe left around the edges.
+    """
+    px = im.load()
+    w, h = im.size
+    cut = 0
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            if g > 90 and g > r * 1.55 and g > b * 1.55:      # clearly backdrop
+                px[x, y] = (r, g, b, 0)
+                cut += 1
+            elif g > 60 and g > r * 1.15 and g > b * 1.15:    # green fringe
+                keep = max(r, b)
+                px[x, y] = (r, keep, b, a)
+
+    frac = cut / (w * h)
+    if frac < 0.10 or frac > 0.92:
+        raise SystemExit(f"green key looks wrong ({frac:.1%} removed) -- check the logo art")
+    print(f"  keyed out {frac:.1%} of the logo as background")
+    return im
+
+
 def fit(im, w, h):
     return im.resize((w, h), Image.LANCZOS)
 
@@ -113,7 +142,7 @@ for b in ["comedian", "upgrade", "downgrade", "action", "bomb"]:
     jobs.append((f"badge_{b}", f"badge_{b}", lambda im: fit(trim_alpha(im), 160, 160), False))
 
 jobs.append(("bomb_burst", "bomb_burst", lambda im: fit(trim_alpha(im), 400, 400), False))
-jobs.append(("logo", "logo", lambda im: widen(trim_alpha(im), 560), False))
+jobs.append(("logo", "logo", lambda im: widen(trim_alpha(key_green(im)), 560), False))
 jobs.append(("board_bg", "board_bg", lambda im: fit(im, 1280, 720), True))
 
 for v in ["rain-dogs", "comedy-zone", "voo-swar", "bonkers", "fbhq", "shanty-town", "waffle-house", "comedy-school"]:

@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { COLORS, W, H, FONT } from '../ui/theme.js';
-import { Engine } from '../game/engine.js';
+import { makeButton } from '../ui/widgets.js';
 
 export default class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOver'); }
@@ -16,7 +16,7 @@ export default class GameOverScene extends Phaser.Scene {
       img.setScale(Math.max(W / img.width, H / img.height)).setAlpha(0.35);
     }
 
-    const panel = this.add.container(W / 2, H / 2 - 20);
+    const panel = this.add.container(W / 2, H / 2 - 46);
     panel.add(this.add.rectangle(0, 0, 700, 320, COLORS.panel, 0.95)
       .setStrokeStyle(4, won ? COLORS.gold : COLORS.bad));
 
@@ -39,16 +39,12 @@ export default class GameOverScene extends Phaser.Scene {
       wordWrap: { width: 600 },
     }).setOrigin(0.5));
 
-    const btn = this.add.text(W / 2, H - 92, 'BOOK ANOTHER NIGHT', {
-      ...FONT.title, fontSize: '24px', color: '#f2c14e',
-      backgroundColor: '#2a1f42', padding: { x: 30, y: 16 },
-    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-
-    btn.on('pointerdown', () => {
-      // A fresh Engine redraws the venue and redrafts the lineup, so Boot has to
-      // run again to fetch whichever portraits the new deck needs.
-      this.registry.set('engine', new Engine(this.registry.get('data')));
-      this.scene.start('Boot');
-    });
+    // A fresh match redraws the venue and redrafts the lineup, so MatchLoad has
+    // to run again to fetch whichever portraits the new deck needs.
+    makeButton(this, W / 2 - 168, H - 92, 'PLAY AGAIN',
+      () => this.scene.start('MatchLoad'), { width: 300, height: 66, fontSize: 23 });
+    makeButton(this, W / 2 + 168, H - 92, 'MAIN MENU',
+      () => this.scene.start('Menu'),
+      { width: 300, height: 66, fontSize: 23, fill: 0x241d33, stroke: COLORS.panelEdge, color: '#cdc3dd' });
   }
 }

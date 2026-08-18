@@ -1,7 +1,9 @@
-// Exercises every clickable control that the gameplay tests never touch:
-// the venue reveal's start button, END TURN, and the game-over restart button.
-// A dead control here is a softlock, so these are worth asserting explicitly.
+// Walks every non-gameplay control: the menu, its two sub-pages, the venue
+// reveal, END TURN, and both game-over buttons. A dead control here strands the
+// player, so each one is asserted explicitly.
 import puppeteer from 'puppeteer-core';
+
+const MENU = { play: [640, 376], settings: [640, 464], about: [640, 552], back: [640, 660] };
 
 const browser = await puppeteer.launch({
   executablePath: '/usr/bin/chromium-browser', headless: 'new',
@@ -18,54 +20,82 @@ const click = async (x, y) => {
   await page.mouse.down();
   await new Promise((r) => setTimeout(r, 60));
   await page.mouse.up();
-  await new Promise((r) => setTimeout(r, 300));
+  await new Promise((r) => setTimeout(r, 500));
 };
-const activeScene = () => page.evaluate(() =>
-  window.__game.scene.getScenes(true).map((s) => s.scene.key));
+const scenes = () => page.evaluate(() => window.__game.scene.getScenes(true).map((s) => s.scene.key));
+const waitScene = (key, timeout = 15000) =>
+  page.waitForFunction((k) => window.__game?.scene?.getScenes(true)?.some((s) => s.scene.key === k),
+    { timeout }, key);
 
 const results = [];
+const check = async (name, key) => {
+  let ok = true;
+  try { await waitScene(key); } catch { ok = false; }
+  results.push([name, ok]);
+  if (!ok) console.log(`  expected ${key}, saw`, await scenes());
+};
 
-// ---- 1. Venue reveal -> board (no ?skipvenue this time) -------------------
+// ---- menu and its sub-pages ------------------------------------------------
 await page.goto('http://localhost:5180/', { waitUntil: 'domcontentloaded' });
-await page.waitForFunction(() => window.__game?.scene?.getScenes(true)?.some(s => s.scene.key === 'Venue'), { timeout: 15000 });
+await check('boot lands on the main menu', 'Menu');
+await new Promise((r) => setTimeout(r, 700));
+
+await click(...MENU.settings);
+await check('SETTINGS opens', 'Settings');
+await click(...MENU.back);
+await check('SETTINGS -> BACK returns to the menu', 'Menu');
+
+await click(...MENU.about);
+await check('ABOUT opens', 'About');
+await click(...MENU.back);
+await check('ABOUT -> BACK returns to the menu', 'Menu');
+
+// ---- play -> venue -> board -------------------------------------------------
+await click(...MENU.play);
+await check('PLAY starts a match (venue reveal)', 'Venue');
 await new Promise((r) => setTimeout(r, 900));
 await click(640, 720 - 74);
-await new Promise((r) => setTimeout(r, 700));
-const afterVenue = await activeScene();
-results.push(['venue "TAP TO START" starts the game', afterVenue.includes('Game')]);
+await check('venue "TAP TO START" opens the board', 'Game');
 
 await page.waitForFunction(() => window.__game.scene.getScene('Game')?.handViews?.length > 0, { timeout: 15000 });
 await new Promise((r) => setTimeout(r, 600));
 
-// ---- 2. END TURN passes the turn ------------------------------------------
+// ---- END TURN ---------------------------------------------------------------
 const ev = (fn) => page.evaluate(new Function(`const s = window.__game.scene.getScene('Game'); return (${fn})(s);`));
-const beforeTurn = await ev('(s) => ({ current: s.engine.state.current, myTurn: s.isMyTurn() })');
+const before = await ev('(s) => ({ myTurn: s.isMyTurn(), logLen: s.engine.state.log.length })');
 await click(1192, 592);
-await new Promise((r) => setTimeout(r, 900));
-const afterTurn = await ev('(s) => ({ current: s.engine.state.current, busy: s.busy, log: s.engine.state.log.slice(-2) })');
-results.push(['END TURN passes the turn', beforeTurn.myTurn && afterTurn.current !== beforeTurn.current || afterTurn.busy]);
-console.log('  turn before/after:', beforeTurn, afterTurn);
+// Don't compare `current` after a fixed delay -- the AI can finish its turn and
+// hand control back inside the window. Wait for The House to actually act.
+let turnPassed = false;
+try {
+  await page.waitForFunction((n) => {
+    const s = window.__game.scene.getScene('Game');
+    return s.engine.state.log.slice(n).some((l) => l.startsWith('The House'));
+  }, { timeout: 8000 }, before.logLen);
+  turnPassed = true;
+} catch { /* leave false */ }
+results.push(['END TURN passes the turn', before.myTurn && turnPassed]);
 
-// ---- 3. Game over -> restart ----------------------------------------------
-await ev(`(s) => { s.engine.state.phase = 'ACTION'; return true; }`);
+// ---- game over: both buttons ------------------------------------------------
 await page.evaluate(() => {
   const s = window.__game.scene.getScene('Game');
   s.scene.start('GameOver', { winner: 0, scores: [5, 2] });
 });
-await new Promise((r) => setTimeout(r, 900));
-results.push(['game-over scene renders', (await activeScene()).includes('GameOver')]);
-await click(640, 720 - 92);
-await new Promise((r) => setTimeout(r, 1500));
-const afterRestart = await activeScene();
-results.push(['"BOOK ANOTHER NIGHT" restarts', afterRestart.some((k) => k === 'Boot' || k === 'Venue' || k === 'Game')]);
-console.log('  scene after restart:', afterRestart);
+await check('game-over screen renders', 'GameOver');
+await click(640 - 168, 720 - 92);
+await check('"PLAY AGAIN" starts a new match', 'Venue');
+
+await page.evaluate(() => {
+  const s = window.__game.scene.getScene('Venue');
+  s.scene.start('GameOver', { winner: 1, scores: [2, 5] });
+});
+await waitScene('GameOver');
+await click(640 + 168, 720 - 92);
+await check('"MAIN MENU" returns to the menu', 'Menu');
 
 await browser.close();
 
 let failed = errors.length > 0;
-for (const [name, ok] of results) {
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
-  if (!ok) failed = true;
-}
+for (const [name, ok] of results) { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); if (!ok) failed = true; }
 if (errors.length) console.log('errors:', errors);
 process.exit(failed ? 1 : 0);

@@ -17,8 +17,14 @@ npm run dev        # http://localhost:5180
 npm run build      # static bundle in dist/
 ```
 
-Handy dev flag: `http://localhost:5180/?skipvenue` jumps straight to the board,
-skipping the venue reveal.
+Handy dev flag: `http://localhost:5180/?skipvenue` jumps straight into a match,
+skipping both the menu and the venue reveal.
+
+**Screens:** `Boot` loads the shared assets, then `Menu` offers **PLAY /
+SETTINGS / ABOUT**. PLAY runs `MatchLoad`, which drafts the match and fetches
+only that deck's portraits, then `Venue` (the reveal) and `Game`. `GameOver`
+offers PLAY AGAIN (a fresh match) or MAIN MENU. Settings is a placeholder --
+match tuning still lives in `config.json`.
 
 ---
 
@@ -105,8 +111,9 @@ src/game/      pure rules engine -- no Phaser, unit-testable
   deck.js        deck drafting + shuffle
   engine.js      turn state machine, card resolution, events
   ai.js          the greedy opponent
-src/scenes/    Boot -> Venue reveal -> Game board -> Game over
-src/ui/        CardView (renders every card) + theme constants
+src/scenes/    Boot -> Menu -> MatchLoad -> Venue reveal -> Game -> Game over
+               plus Settings and About off the menu
+src/ui/        CardView (renders every card), shared widgets, theme constants
 public/data/   the JSON above
 public/assets/ comedian portraits + generated card art
 tools/         data bootstrap + art generation/processing
@@ -129,7 +136,7 @@ npm run test:ui              # the browser tests below, in order
 | `test/sim.js` | 300 AI-vs-AI matches finish with no stalls, crashes or deck-outs; prints pace per venue. |
 | `test/ui-smoke.mjs` | The real game boots, a card selects and plays, the AI answers. |
 | `test/ui-play.mjs` | The PLAY CARD flow: select, pick a target when needed, confirm. |
-| `test/ui-controls.mjs` | The venue start button, END TURN, and the game-over restart all work. |
+| `test/ui-controls.mjs` | Every non-gameplay control: menu, Settings/About and their BACK, venue start, END TURN, both game-over buttons. |
 | `test/ui-interrupt.mjs` | Stacks a BOMB!, forces the interrupt window, and confirms the play is cancelled. |
 | `test/ui-playthrough.mjs` | Drives a whole match through the UI to a winner. |
 
@@ -170,8 +177,14 @@ background — was generated with Higgsfield:
 python3 tools/process_art.py # crops, resizes, converts -> public/assets/art
 ```
 
-`process_art.py` does one non-obvious thing: the generated card frame comes back
-with a **solid** panel in the middle, so it flood-fills that panel to transparent
-to make a window for the portrait underneath. The panel's position is recorded as
-fractions in `src/ui/theme.js` (`FRAME`) — regenerate the frame and those numbers
-need re-measuring.
+`process_art.py` does two non-obvious things:
+
+- The generated **card frame** comes back with a *solid* panel in the middle, so
+  it flood-fills that panel to transparent to make a window for the portrait
+  underneath. The panel's position is recorded as fractions in
+  `src/ui/theme.js` (`FRAME`) — regenerate the frame and those need re-measuring.
+- The **logo** is generated on flat chroma-key green and keyed out here. Asking
+  the model for a transparent background gets you a *painted checkerboard* that
+  looks like transparency in an image viewer and renders as grey squares in the
+  game. Its marquee panel bounds are baked into `makeLogo()` in
+  `src/ui/widgets.js`, so a regenerated logo needs those re-measured too.
