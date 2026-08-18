@@ -50,6 +50,21 @@ differently room to room.
 
 **Interrupts** resolve one deep: a BOMB! cannot itself be BOMB'd.
 
+### Playing a card
+
+There is no drag-and-drop. Every play uses the same flow, driven by the button
+column on the right:
+
+1. **Tap a card** in your hand -- it lifts and the rest of the hand dims.
+2. **Pick a target** if the card needs one. Legal targets pulse cyan and the one
+   you pick turns gold; until then the button reads *PICK A TARGET* and is
+   disabled.
+3. **Hit PLAY CARD.**
+
+Tapping the selected card again, hitting CANCEL, or pressing ESC backs out.
+Comedians and draw effects need no target, so they are playable as soon as they
+are selected.
+
 ---
 
 ## Editing the game without touching code
@@ -113,7 +128,8 @@ npm run test:ui              # the browser tests below, in order
 |---|---|
 | `test/sim.js` | 300 AI-vs-AI matches finish with no stalls, crashes or deck-outs; prints pace per venue. |
 | `test/ui-smoke.mjs` | The real game boots, a card selects and plays, the AI answers. |
-| `test/ui-drag.mjs` | Drag-and-drop from hand to stage books a comedian. |
+| `test/ui-play.mjs` | The PLAY CARD flow: select, pick a target when needed, confirm. |
+| `test/ui-controls.mjs` | The venue start button, END TURN, and the game-over restart all work. |
 | `test/ui-interrupt.mjs` | Stacks a BOMB!, forces the interrupt window, and confirms the play is cancelled. |
 | `test/ui-playthrough.mjs` | Drives a whole match through the UI to a winner. |
 
@@ -122,6 +138,21 @@ Chromium at `/usr/bin/chromium-browser`.
 
 **Note:** don't edit files while a browser test runs — Vite's HMR reloads the
 page mid-test and the run dies.
+
+### Two Phaser input gotchas baked into this code
+
+Both cost real debugging time; don't undo them by accident.
+
+1. **Never animate an interactive object's own position.** Phaser's hit testing
+   desyncs and the object silently stops receiving clicks. `CardView` keeps its
+   artwork in an inner container and animates *that* (`setLift`), so the card's
+   hit area never moves.
+2. **All board clicks go through one scene-level handler** (`onPointerDown`).
+   Phaser never delivers pointer events to the stage `CardView`s at all, and its
+   scene-level `pointerdown` fires *before* per-object handlers -- mixing the two
+   makes the handler act on a stale selection, which breaks every play after the
+   first. One handler reading live state avoids both traps. Plain shapes (the
+   attachment pips, the buttons) do receive events normally.
 
 ---
 

@@ -108,8 +108,9 @@ while (step++ < MAX_STEPS) {
   const ok = await ev('(s) => !!s.selected');
   if (!ok) { selectFails++; await sleep(200); continue; }
 
+  // Targeted cards need the target picked first; PLAY CARD then confirms.
   if (move.target) { targetedPlays++; await click(move.target.x, move.target.y); }
-  else { await click(690, 404); }
+  await click(1192, 496);                            // PLAY CARD
   await sleep(500);
 
   const stillHeld = await ev(

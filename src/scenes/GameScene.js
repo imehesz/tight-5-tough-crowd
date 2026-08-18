@@ -10,8 +10,8 @@ const LAYOUT = {
   myStageY: 404,
   handY: 600,
   stageCX: 690,
-  stageLeft: 150,
-  stageRight: 1236,
+  stageLeft: 280,
+  stageRight: 1100,   // stops short of the PLAY CARD / END TURN column
   midY: 268,
 };
 
@@ -35,10 +35,6 @@ export default class GameScene extends Phaser.Scene {
       overlay: this.add.container(0, 0).setDepth(100),
     };
 
-    // Without a threshold every tap registers as a drag, which swallows the
-    // click-to-select path that touch devices depend on.
-    this.input.dragDistanceThreshold = 10;
-
     this.wireEngine();
     this.engine.start();
     this.refresh();
@@ -49,7 +45,7 @@ export default class GameScene extends Phaser.Scene {
     // Phaser never delivers pointer events to the stage CardViews at all, and
     // its scene-level pointerdown fires BEFORE per-object handlers, so mixing
     // the two made the handler act on a stale selection. One handler reading
-    // live state removes both problems. (Dragging is separate and unaffected.)
+    // live state removes both problems.
     this.input.on('pointerdown', (pointer) => this.onPointerDown(pointer));
   }
 
@@ -101,6 +97,7 @@ export default class GameScene extends Phaser.Scene {
       ...FONT.body, fontSize: '13px', color: COLORS.dim,
     }).setOrigin(1, 0);
 
+    this.buildPlayButton();
     this.buildEndTurnButton();
 
     // Sits under the play-by-play: the bottom of the screen belongs to the hand.
@@ -135,6 +132,26 @@ export default class GameScene extends Phaser.Scene {
       ...FONT.body, fontSize: '10px', color: COLORS.dim,
     }).setOrigin(0.5));
     return t;
+  }
+
+  /** Sits above END TURN and drives every play now that dragging is gone. */
+  buildPlayButton() {
+    const x = 1192, y = 496;
+    this.playBtn = this.add.container(x, y);
+    const bg = this.add.rectangle(0, 0, 162, 72, 0x1f3a2a, 1).setStrokeStyle(3, COLORS.good);
+    const label = this.add.text(0, 0, 'PLAY CARD', {
+      ...FONT.title, fontSize: '19px', color: '#8ff0ad', align: 'center',
+      wordWrap: { width: 150 },
+    }).setOrigin(0.5);
+    this.playBtn.add([bg, label]);
+    this.playBtnBg = bg;
+    this.playBtnLabel = label;
+    this.playBtn.setVisible(false);
+
+    bg.setInteractive({ useHandCursor: true })
+      .on('pointerover', () => { if (this.canCommit()) bg.setFillStyle(0x2c5240); })
+      .on('pointerout', () => bg.setFillStyle(this.canCommit() ? 0x1f3a2a : 0x2b2b33))
+      .on('pointerdown', () => this.onPlayCard());
   }
 
   buildEndTurnButton() {
@@ -249,7 +266,6 @@ export default class GameScene extends Phaser.Scene {
     hand.forEach((card, i) => {
       const x = startX + step * i;
       const view = new CardView(this, x, LAYOUT.handY, card, w, h);
-      view.homeX = x;
       view.homeY = LAYOUT.handY;
       this.layers.hand.add(view);
       this.handViews.push(view);
@@ -272,7 +288,6 @@ export default class GameScene extends Phaser.Scene {
     view.setInteractive(
       new Phaser.Geom.Rectangle(-w / 2, -h / 2, w, h), Phaser.Geom.Rectangle.Contains
     );
-    this.input.setDraggable(view);
 
     const playable = () => this.isMyTurn() && this.engine.canPlay(0, card);
 
@@ -287,24 +302,6 @@ export default class GameScene extends Phaser.Scene {
       view.setLift(0, 1);
       view.setDepth(0);
       this.hideTooltip();
-    });
-
-    view.on('dragstart', () => {
-      if (!playable()) return;
-      this.dragging = view;
-      view.setDepth(50);
-      view.setLift(0, 1.05);
-      if (this.selected?.view === view) this.selected.fromDrag = true;
-      else this.beginSelection(card, view, true);
-    });
-    view.on('drag', (pointer, dx, dy) => {
-      if (this.dragging !== view) return;
-      view.x = dx; view.y = dy;
-    });
-    view.on('dragend', (pointer) => {
-      if (this.dragging !== view) return;
-      this.dragging = null;
-      this.resolveDrop(pointer, card, view);
     });
 
   }
@@ -332,81 +329,90 @@ export default class GameScene extends Phaser.Scene {
     return 'Not playable right now.';
   }
 
-  beginSelection(card, view, fromDrag) {
+  beginSelection(card, view) {
     this.clearSelection(true);
     const targets = this.engine.legalTargets(0, card);
-    this.selected = { card, view, targets, fromDrag };
+    // `chosen` stays null for cards that need no target; PLAY CARD reads both.
+    this.selected = { card, view, targets, chosen: null };
 
-    if (!fromDrag) {
-      view.setLift(-34, 1.08);
-      view.setDepth(20);
-      view.setGlow(true, COLORS.gold);
-    }
+    view.setLift(-34, 1.08);
+    view.setDepth(20);
+    view.setGlow(true, COLORS.gold);
 
     for (const v of this.handViews) if (v !== view) v.setDimmed(true);
 
-    if (targets === null) {
-      // No target needed: the drop zone is your own stage.
-      this.showDropZone(card.type === 'comedian');
-    } else {
-      for (const t of targets) {
-        const tv = this.stageViews[t.playerIdx]?.[t.slotIndex];
-        if (tv) tv.setGlow(true, COLORS.highlight);
-      }
-      if (!targets.length) this.flashDenied(view, this.whyNotPlayable(card));
-    }
+    if (targets && targets.length) this.highlightTargets();
+    else if (targets && !targets.length) this.flashDenied(view, this.whyNotPlayable(card));
+
     this.refreshButtons();
   }
 
-  showDropZone(isComedian) {
-    this.hideDropZone();
-    const y = LAYOUT.myStageY;
-    this.dropZone = this.add.rectangle(LAYOUT.stageCX, y, 1080, 168, COLORS.highlight, 0.12)
-      .setStrokeStyle(3, COLORS.highlight, 0.9)
-      .setInteractive({ useHandCursor: true });
-    this.dropZoneLabel = this.add.text(LAYOUT.stageCX, y, isComedian ? 'DROP TO BOOK' : 'DROP TO PLAY', {
-      ...FONT.title, fontSize: '20px', color: '#6ee7f2',
-    }).setOrigin(0.5).setAlpha(0.85);
-    this.tweens.add({
-      targets: [this.dropZone, this.dropZoneLabel],
-      alpha: { from: 0.9, to: 0.35 }, duration: 700, yoyo: true, repeat: -1,
-    });
-  }
-
-  hideDropZone() {
-    this.dropZone?.destroy(); this.dropZone = null;
-    this.dropZoneLabel?.destroy(); this.dropZoneLabel = null;
+  /** Legal targets pulse cyan; the one you have picked turns gold. */
+  highlightTargets() {
+    const { targets, chosen } = this.selected;
+    for (const side of this.stageViews) for (const v of side) v.setGlow(false);
+    for (const t of targets || []) {
+      const tv = this.stageViews[t.playerIdx]?.[t.slotIndex];
+      if (!tv) continue;
+      const picked = chosen && chosen.playerIdx === t.playerIdx && chosen.slotIndex === t.slotIndex
+        && chosen.attachmentUid === t.attachmentUid;
+      tv.setGlow(true, picked ? COLORS.gold : COLORS.highlight);
+    }
   }
 
   clearSelection(quiet = false) {
     if (this.selected) {
       const { view } = this.selected;
       view.setGlow(false);
-      // x/y only move while dragging; the lift is handled inside the card.
-      this.tweens.add({ targets: view, x: view.homeX, y: view.homeY, duration: 160 });
       view.setLift(0, 1);
       view.setDepth(0);
     }
     this.selected = null;
     for (const v of this.handViews) v.setDimmed(false);
     for (const side of this.stageViews) for (const v of side) v.setGlow(false);
-    this.hideDropZone();
     this.hideTooltip();
     if (!quiet) this.refreshButtons();
   }
 
-  /** Cards that need a target say so; cards that just get booked say that. */
+  /** True once the selection is complete enough to actually play. */
+  canCommit() {
+    if (!this.selected || !this.isMyTurn()) return false;
+    const { targets, chosen } = this.selected;
+    if (targets === null) return true;        // needs no target
+    return !!chosen;                          // needs one, and has one
+  }
+
   promptFor() {
     if (!this.isMyTurn()) return 'The House is thinking...';
-    if (!this.selected) return 'Your move: tap or drag a card.';
-    return this.selected.targets === null
-      ? 'Drop it on your stage to play it, or press ESC to cancel.'
+    if (!this.selected) return 'Your move: tap a card.';
+    if (this.selected.targets === null) return 'Hit PLAY CARD, or ESC to cancel.';
+    return this.canCommit()
+      ? 'Hit PLAY CARD to confirm, or pick a different target.'
       : 'Pick a highlighted target, or press ESC to cancel.';
   }
 
   refreshButtons() {
     this.endBtnLabel?.setText(this.selected ? 'CANCEL' : 'END TURN');
     this.statusText?.setText(this.promptFor());
+
+    if (!this.playBtn) return;
+    const showing = !!this.selected && this.isMyTurn();
+    this.playBtn.setVisible(showing);
+    if (!showing) return;
+
+    const ready = this.canCommit();
+    this.playBtnLabel.setText(ready ? 'PLAY CARD' : 'PICK A\nTARGET');
+    this.playBtnLabel.setColor(ready ? '#8ff0ad' : '#8d8799');
+    this.playBtnBg.setFillStyle(ready ? 0x1f3a2a : 0x2b2b33);
+    this.playBtnBg.setStrokeStyle(3, ready ? COLORS.good : 0x4a4658);
+  }
+
+  onPlayCard() {
+    if (!this.canCommit()) {
+      if (this.selected) this.flashDenied(this.selected.view, 'Pick a target first.');
+      return;
+    }
+    this.commitPlay(this.selected.card, this.selected.chosen);
   }
 
   /** Bounds-based click routing for everything outside the hand. */
@@ -417,7 +423,7 @@ export default class GameScene extends Phaser.Scene {
 
   /** The single entry point for every click on the board. */
   onPointerDown(pointer) {
-    if (this.dragging || this.interruptUI) return;
+    if (this.interruptUI) return;
     if (!this.isMyTurn()) return;
 
     const over = (v) => v && Phaser.Geom.Rectangle.Contains(this.cardRect(v), pointer.x, pointer.y);
@@ -429,24 +435,23 @@ export default class GameScene extends Phaser.Scene {
       if (!over(v)) continue;
       if (this.selected?.view === v) { this.clearSelection(); return; }
       if (!this.engine.canPlay(0, v.card)) { this.flashDenied(v, this.whyNotPlayable(v.card)); return; }
-      this.beginSelection(v.card, v, false);
+      this.beginSelection(v.card, v);
       return;
     }
 
     if (!this.selected) return;
-    const { card, targets } = this.selected;
+    const { targets } = this.selected;
 
-    // 2. Cards that need no target are committed by dropping on your own stage.
-    if (targets === null) {
-      if (this.dropZone && Phaser.Geom.Rectangle.Contains(this.dropZone.getBounds(), pointer.x, pointer.y)) {
-        this.commitPlay(card, null);
-      }
-      return;
-    }
+    // 2. Cards needing no target are played straight from the PLAY CARD button.
+    if (targets === null) return;
 
-    // 3. A legal target.
+    // 3. A legal target: pick it. PLAY CARD confirms.
     for (const t of targets) {
-      if (over(this.stageViews[t.playerIdx]?.[t.slotIndex])) { this.commitPlay(card, t); return; }
+      if (!over(this.stageViews[t.playerIdx]?.[t.slotIndex])) continue;
+      this.selected.chosen = t;
+      this.highlightTargets();
+      this.refreshButtons();
+      return;
     }
 
     // 4. A comedian that isn't a legal target -- say why.
@@ -460,30 +465,6 @@ export default class GameScene extends Phaser.Scene {
         return;
       }
     }
-  }
-
-  resolveDrop(pointer, card, view) {
-    const targets = this.selected?.targets;
-
-    if (targets === null) {
-      const inZone = this.dropZone &&
-        Phaser.Geom.Rectangle.Contains(this.dropZone.getBounds(), pointer.x, pointer.y);
-      if (inZone) { this.commitPlay(card, null); return; }
-    } else if (targets?.length) {
-      for (const t of targets) {
-        const tv = this.stageViews[t.playerIdx]?.[t.slotIndex];
-        if (tv && Phaser.Geom.Rectangle.Contains(tv.getBounds(), pointer.x, pointer.y)) {
-          this.commitPlay(card, t);
-          return;
-        }
-      }
-    }
-
-    // Missed everything: fall back to click-to-target so the play isn't lost.
-    this.tweens.add({ targets: view, x: view.homeX, y: view.homeY, duration: 160 });
-    view.setLift(-34, 1.08);
-    view.setGlow(true, COLORS.gold);
-    if (this.selected) this.selected.fromDrag = false;
   }
 
   commitPlay(card, target) {

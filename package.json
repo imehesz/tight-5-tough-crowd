@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node test/sim.js 300",
-    "test:ui": "node test/ui-smoke.mjs && node test/ui-drag.mjs && node test/ui-controls.mjs && node test/ui-interrupt.mjs && node test/ui-playthrough.mjs"
+    "test:ui": "node test/ui-smoke.mjs && node test/ui-play.mjs && node test/ui-controls.mjs && node test/ui-interrupt.mjs && node test/ui-playthrough.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^25.8.0",

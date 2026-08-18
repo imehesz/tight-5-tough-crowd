@@ -72,13 +72,14 @@ else {
 
   const sel = await scene(`(s) => ({
     selected: s.selected?.card?.name ?? null,
-    dropZone: !!s.dropZone,
+    playBtn: s.playBtn.visible,
+    ready: s.canCommit(),
     lifted: s.selected ? s.selected.view.inner.y : null,
   })`);
   console.log('selection state:', sel);
-  if (!sel.selected || !sel.dropZone) throw new Error('card did not select on click');
+  if (!sel.selected || !sel.playBtn) throw new Error('card did not select on click');
 
-  await clickAt(690, 404);                      // drop on your own stage
+  await clickAt(1192, 496);                     // PLAY CARD
   await new Promise((r) => setTimeout(r, 600));
   await snap('ui_played');
 
