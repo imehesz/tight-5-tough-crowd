@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# Raw 1k Higgsfield output (27MB). tools/process_art.py turns these into the
+# committed files in public/assets/art -- keep them locally to re-process, but
+# they don't belong in the repo.
+art_raw/
+
+# Planning + spec docs stay local.
+requirements/
+
+# Scratch
+test/_dbg.mjs
+*.log

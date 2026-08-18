@@ -1,0 +1,890 @@
+{
+  "comedians": [
+    {
+      "id": "904-nika",
+      "name": "904 Nika",
+      "head": "assets/heads/904nika.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "alec-jones",
+      "name": "Alec Jones",
+      "head": "assets/heads/alec-jones.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "alex-fitzjohn",
+      "name": "Alex Fitzjohn",
+      "head": "assets/heads/alex-fitzjohn.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "alex-grindeland",
+      "name": "Alex Grindeland",
+      "head": "assets/heads/alex-grindeland.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "alex-sanders",
+      "name": "Alex Sanders",
+      "head": "assets/heads/alex-sanders.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "allen-tracy",
+      "name": "Allen Tracy",
+      "head": "assets/heads/allen-tracy.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "alysse-stewart",
+      "name": "Alysse Stewart",
+      "head": "assets/heads/alysse-stewart.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "amir-schuman",
+      "name": "Amir Schuman",
+      "head": "assets/heads/amir-schuman.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "arturo-hernandez",
+      "name": "Arturo Hernandez",
+      "head": "assets/heads/arturo-hernandez.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ashley-connell",
+      "name": "Ashley Connell",
+      "head": "assets/heads/ashley-connell.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "austin-tanner",
+      "name": "Austin Tanner",
+      "head": "assets/heads/austin-tanner.png",
+      "tags": [
+        "Musical",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "bill-huebener",
+      "name": "Bill Huebener",
+      "head": "assets/heads/bill-huebener.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "blake-north",
+      "name": "Blake North",
+      "head": "assets/heads/blake-north.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "bobby-brown",
+      "name": "Bobby Brown",
+      "head": "assets/heads/bobby-brown-jr.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "bobby-parker",
+      "name": "Bobby Parker",
+      "head": "assets/heads/bobbyparker.png",
+      "tags": [
+        "Clean",
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "brad-thomas",
+      "name": "Brad Thomas",
+      "head": "assets/heads/brad-thomas.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "brandon-follett",
+      "name": "Brandon Follett",
+      "head": "assets/heads/brandon-follett.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "brian-thomas",
+      "name": "Brian Thomas",
+      "head": "assets/heads/briant.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "brian-zeolla",
+      "name": "Brian Zeolla",
+      "head": "assets/heads/brianz.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "bryce",
+      "name": "Bryce",
+      "head": "assets/heads/bryce.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "cheryl-redd",
+      "name": "Cheryl Redd",
+      "head": "assets/heads/cheryl-redd.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "chris-buck",
+      "name": "Chris Buck",
+      "head": "assets/heads/cbuck.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "christian-blaker",
+      "name": "Christian Blaker",
+      "head": "assets/heads/christian-blaker.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "chris-valdivia",
+      "name": "Chris Valdivia",
+      "head": "assets/heads/chris-valdivia.png",
+      "tags": [
+        "Edgy",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "cj-hightower",
+      "name": "CJ Hightower",
+      "head": "assets/heads/cjhightower.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "cody-foxworthy",
+      "name": "Cody Foxworthy",
+      "head": "assets/heads/cody-foxworthy.png",
+      "tags": [
+        "Clean",
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "daisy-tackett",
+      "name": "Daisy Tackett",
+      "head": "assets/heads/daisyt.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "dan-venti",
+      "name": "Dan venti",
+      "head": "assets/heads/dan-venti.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "dave-koenig",
+      "name": "Dave Koenig",
+      "head": "assets/heads/dave-koenig.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "david-emanuel",
+      "name": "David Emanuel",
+      "head": "assets/heads/david-emanuel.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "dean-nimock",
+      "name": "Dean Nimock",
+      "head": "assets/heads/dean.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "deandre-stringer",
+      "name": "Deandre Stringer",
+      "head": "assets/heads/deandre-stringer.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "dewey-shawn",
+      "name": "Dewey Shawn",
+      "head": "assets/heads/dewey-shawn.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "dominican-dave",
+      "name": "Dominican Dave",
+      "head": "assets/heads/dominican-dave.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "don-pablo",
+      "name": "Don Pablo",
+      "head": "assets/heads/don-pablo.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ell-emaj",
+      "name": "Ell Emaj",
+      "head": "assets/heads/ell-emaj.png",
+      "tags": [
+        "Prop",
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "emily-hancock",
+      "name": "Emily Hancock",
+      "head": "assets/heads/emily-hancock.png",
+      "tags": [
+        "Edgy",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "flo-funny",
+      "name": "Flo Funny",
+      "head": "assets/heads/flofunny.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "garrett-gutto",
+      "name": "Garrett Gutto",
+      "head": "assets/heads/garrett-gutto.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ian-mcclenton",
+      "name": "Ian C. McClenton",
+      "head": "assets/heads/ian-mcclenton.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "imre",
+      "name": "Imre",
+      "head": "assets/heads/imre_clean.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "isaiah-burns",
+      "name": "Isaiah Burns",
+      "head": "assets/heads/isaiah-burns.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "jack-putnam",
+      "name": "Jack Putnam",
+      "head": "assets/heads/jack-putnam.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "jenn-weeks",
+      "name": "Jenn Weeks",
+      "head": "assets/heads/jenn-weeks.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "jimmy-o-connor",
+      "name": "Jimmy O'Connor",
+      "head": "assets/heads/jimmy-oconnor.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "joey-05",
+      "name": "Joey .05",
+      "head": "assets/heads/joeynickel.png",
+      "tags": [
+        "Musical",
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "joe-bressler",
+      "name": "Joe Bressler",
+      "head": "assets/heads/joseph-bressler.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "jpaw",
+      "name": "JPAW",
+      "head": "assets/heads/jpaw.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "kaleb-aby",
+      "name": "Kaleb Aby",
+      "head": "assets/heads/kaleb-aby.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "kayla-mai",
+      "name": "Kayla Mai",
+      "head": "assets/heads/kayla-mai.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "kenzo-west",
+      "name": "Kenzo West",
+      "head": "assets/heads/kenzo-west.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "kirk-torres",
+      "name": "Kirk Torres",
+      "head": "assets/heads/kirk-torres.png",
+      "tags": [
+        "Clean",
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "leroy-erran",
+      "name": "Leroy Erran",
+      "head": "assets/heads/leroye.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "madelaine-grindeland",
+      "name": "Madelaine Grindeland",
+      "head": "assets/heads/madelaine-grindeland.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "marcus-crespo",
+      "name": "Marcus Crespo",
+      "head": "assets/heads/marcus-sexy_clean.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "matt-hill",
+      "name": "Matt Hill",
+      "head": "assets/heads/matt-hill.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "mike-freed",
+      "name": "Mike Freed",
+      "head": "assets/heads/mike-freed.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "momma-jackie",
+      "name": "Momma Jackie",
+      "head": "assets/heads/momma-jackie.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "mook-thaspook",
+      "name": "Mook Thaspook",
+      "head": "assets/heads/mook-thaspook.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "nan-cardoso",
+      "name": "Nan Cardoso",
+      "head": "assets/heads/nan-cardoso.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ozrick-cooley",
+      "name": "Ozrick Cooley",
+      "head": "assets/heads/ozrick-cooley.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "pat-steen",
+      "name": "Pat Steen",
+      "head": "assets/heads/pat-steen.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "patrick-carson",
+      "name": "Patrick Carson",
+      "head": "assets/heads/patrick-carson.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "richard-aragon",
+      "name": "Richard Aragon",
+      "head": "assets/heads/richardaragon.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "rich-white",
+      "name": "Rich White",
+      "head": "assets/heads/rich-white.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ricky-pernice",
+      "name": "Ricky Pernice",
+      "head": "assets/heads/ricky-pernice.png",
+      "tags": [
+        "Edgy",
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "romain-charles",
+      "name": "Romain Charles",
+      "head": "assets/heads/romain-charles.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ross-lougee",
+      "name": "Ross Lougee",
+      "head": "assets/heads/ross-lougee.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "scott-weys",
+      "name": "Scott Weys",
+      "head": "assets/heads/scott-weys.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "scooter-jimmy",
+      "name": "Scooter Jimmy",
+      "head": "assets/heads/scooter-jimmy.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "scott-whatley",
+      "name": "Scott Whatley",
+      "head": "assets/heads/scottwhatley.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "scotty-chi",
+      "name": "Scotty Chi",
+      "head": "assets/heads/scotty-chi.png",
+      "tags": [
+        "Edgy",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "sean-steel",
+      "name": "Sean Steel",
+      "head": "assets/heads/seansteele.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "sin-phony",
+      "name": "Sin Phony",
+      "head": "assets/heads/sin-phony.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "southside",
+      "name": "Southside",
+      "head": "assets/heads/southside.png",
+      "tags": [
+        "Prop",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "spike-yoder",
+      "name": "Spike Yoder",
+      "head": "assets/heads/spike-yoder.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    },
+    {
+      "id": "taylor-embs",
+      "name": "Taylor Embs",
+      "head": "assets/heads/taylorembs.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ted-brown",
+      "name": "Ted Brown",
+      "head": "assets/heads/ted-brown.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "terron-bartley",
+      "name": "Terron Bartley",
+      "head": "assets/heads/tarron-bartley.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "the-last-leroy",
+      "name": "The Last Leroy",
+      "head": "assets/heads/the-last-leroy.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "travis-santo",
+      "name": "Travis Santo",
+      "head": "assets/heads/travis-santo.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "tk-turner",
+      "name": "TK Turner",
+      "head": "assets/heads/tkturner.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "trevor-johnson",
+      "name": "Trevor Johnson",
+      "head": "assets/heads/trevor-johnson.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "tucker-lenora",
+      "name": "Tucker Lenora",
+      "head": "assets/heads/tucker.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "wendy-gillis",
+      "name": "Wendy Gillis",
+      "head": "assets/heads/wendy-gillis.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "wes-johnson",
+      "name": "Wes Johnson",
+      "head": "assets/heads/wes-johnson.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "will-blaylock",
+      "name": "Will Blaylock",
+      "head": "assets/heads/will-blaylock.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "will-wagner",
+      "name": "Will Wagner",
+      "head": "assets/heads/will-wagner.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "xander-fraser",
+      "name": "Xander Fraser",
+      "head": "assets/heads/xander-fraser.png",
+      "tags": [
+        "Musical",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "zack-malcomb",
+      "name": "Zack Malcomb",
+      "head": "assets/heads/zack-malcomb.png",
+      "tags": [
+        "Edgy"
+      ],
+      "points": 1
+    },
+    {
+      "id": "mr-open-micer",
+      "name": "Mr. Open Micer",
+      "head": "assets/heads/mr-anonymous.png",
+      "tags": [
+        "Musical",
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "ms-open-micer",
+      "name": "Ms. Open Micer",
+      "head": "assets/heads/ms-anonymous.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "a-karen",
+      "name": "A Karen",
+      "head": "assets/heads/a-karen.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "santa",
+      "name": "Santa",
+      "head": "assets/heads/santa.png",
+      "tags": [
+        "Clean"
+      ],
+      "points": 1
+    },
+    {
+      "id": "paul",
+      "name": "Paul",
+      "head": "assets/heads/paul.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "head": "assets/heads/rex.png",
+      "tags": [
+        "Prop"
+      ],
+      "points": 1
+    },
+    {
+      "id": "officer",
+      "name": "Officer",
+      "head": "assets/heads/officer.png",
+      "tags": [
+        "Musical"
+      ],
+      "points": 1
+    }
+  ]
+}

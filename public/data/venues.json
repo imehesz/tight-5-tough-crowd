@@ -1,0 +1,69 @@
+{
+  "_comment": "One venue is drawn at random at the start of every match and stays active for the whole game. 'effects' keys are read by src/game/rules.js -- add or retune them freely.",
+  "venues": [
+    {
+      "id": "rain-dogs",
+      "name": "Rain Dogs",
+      "tagline": "Back room, low ceiling, cheap beer.",
+      "rules_text": "EDGY comedians are worth 2 points.",
+      "art": "assets/art/venue_rain-dogs.jpg",
+      "effects": { "tag_points": { "Edgy": 2 } }
+    },
+    {
+      "id": "comedy-zone",
+      "name": "Comedy Zone",
+      "tagline": "The real club. Two-drink minimum.",
+      "rules_text": "CLEAN comedians are worth 2 points.",
+      "art": "assets/art/venue_comedy-zone.jpg",
+      "effects": { "tag_points": { "Clean": 2 } }
+    },
+    {
+      "id": "voo-swar",
+      "name": "Voo Swar",
+      "tagline": "Jazz lounge. Somebody always brings a guitar.",
+      "rules_text": "MUSICAL comedians are worth 2 points. Booking one draws you a card.",
+      "art": "assets/art/venue_voo-swar.jpg",
+      "effects": { "tag_points": { "Musical": 2 }, "draw_on_tags": ["Musical"] }
+    },
+    {
+      "id": "bonkers",
+      "name": "Bonkers",
+      "tagline": "Anything goes, and usually does.",
+      "rules_text": "PROP comedians are worth 2 points.",
+      "art": "assets/art/venue_bonkers.jpg",
+      "effects": { "tag_points": { "Prop": 2 } }
+    },
+    {
+      "id": "fbhq",
+      "name": "FBHQ",
+      "tagline": "Corporate gig. HR is in the front row.",
+      "rules_text": "CLEAN comedians cannot be targeted by Downgrades.",
+      "art": "assets/art/venue_fbhq.jpg",
+      "effects": { "downgrade_immune_tags": ["Clean"] }
+    },
+    {
+      "id": "shanty-town",
+      "name": "Shanty Town",
+      "tagline": "Nobody here can be offended. They tried.",
+      "rules_text": "EDGY comedians cannot be targeted by Downgrades.",
+      "art": "assets/art/venue_shanty-town.jpg",
+      "effects": { "downgrade_immune_tags": ["Edgy"] }
+    },
+    {
+      "id": "waffle-house",
+      "name": "Waffle House",
+      "tagline": "3 AM. It is not going well for anyone.",
+      "rules_text": "Downgrades hit twice as hard.",
+      "art": "assets/art/venue_waffle-house.jpg",
+      "effects": { "downgrade_multiplier": 2 }
+    },
+    {
+      "id": "comedy-school",
+      "name": "Comedy School",
+      "tagline": "Everyone is workshopping. Nobody is funny yet.",
+      "rules_text": "Booking any comedian draws you a card.",
+      "art": "assets/art/venue_comedy-school.jpg",
+      "effects": { "draw_on_any_comedian": true }
+    }
+  ]
+}

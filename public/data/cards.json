@@ -1,0 +1,31 @@
+{
+  "_comment": "The non-comedian half of the deck. 'copies' is how many of each shuffle into a match. Comedian cards are built separately from comedians.json.",
+  "upgrades": [
+    { "id": "killer-joke",    "name": "Killer Joke",     "text": "+1 point.",                          "copies": 4, "effect": { "points": 1 } },
+    { "id": "mic-drop",       "name": "Mic Drop",        "text": "+1 point.",                          "copies": 3, "effect": { "points": 1 } },
+    { "id": "netflix-spot",   "name": "Netflix Spot",    "text": "+2 points.",                         "copies": 1, "effect": { "points": 2 } },
+    { "id": "crowd-work",     "name": "Crowd Work",      "text": "Cannot be targeted by Downgrades.",  "copies": 2, "effect": { "immune": true } },
+    { "id": "new-bit",        "name": "New Bit",         "text": "Gains the EDGY tag.",                "copies": 2, "effect": { "add_tag": "Edgy" } },
+    { "id": "clean-set",      "name": "Clean Set",       "text": "Gains the CLEAN tag.",               "copies": 2, "effect": { "add_tag": "Clean" } },
+    { "id": "ukulele",        "name": "Ukulele",         "text": "Gains the MUSICAL tag.",             "copies": 2, "effect": { "add_tag": "Musical" } },
+    { "id": "prop-bag",       "name": "Prop Bag",        "text": "Gains the PROP tag.",                "copies": 2, "effect": { "add_tag": "Prop" } }
+  ],
+  "downgrades": [
+    { "id": "drunk-heckler",  "name": "Drunk Heckler",   "text": "-1 point.",                          "copies": 4, "effect": { "points": -1 } },
+    { "id": "bad-slot",       "name": "Bad Time Slot",   "text": "-1 point.",                          "copies": 3, "effect": { "points": -1 } },
+    { "id": "dead-mic",       "name": "Dead Mic",        "text": "Scores 0 points.",                   "copies": 2, "effect": { "silence": true } },
+    { "id": "lost-notes",     "name": "Lost Notes",      "text": "Loses all tags.",                    "copies": 2, "effect": { "clear_tags": true } },
+    { "id": "bringer-show",   "name": "Bringer Show",    "text": "-1 point.",                          "copies": 2, "effect": { "points": -1 } }
+  ],
+  "actions": [
+    { "id": "bumped",         "name": "Bumped",          "text": "Discard a comedian from the opponent's stage.", "copies": 3, "effect": { "kind": "destroy_comedian" } },
+    { "id": "stolen-joke",    "name": "Stolen Joke",     "text": "Discard an Upgrade from the opponent's stage.", "copies": 2, "effect": { "kind": "destroy_upgrade" } },
+    { "id": "ejected",        "name": "Heckler Ejected", "text": "Discard a Downgrade from your own stage.",      "copies": 2, "effect": { "kind": "destroy_downgrade" } },
+    { "id": "rebooked",       "name": "Rebooked",        "text": "Return a comedian on the opponent's stage to their hand.", "copies": 2, "effect": { "kind": "bounce_comedian" } },
+    { "id": "open-mic",       "name": "Open Mic Night",  "text": "Draw 2 cards.",                                "copies": 3, "effect": { "kind": "draw", "amount": 2 } },
+    { "id": "the-light",      "name": "The Light",       "text": "The opponent discards a card at random.",      "copies": 2, "effect": { "kind": "opponent_discard", "amount": 1 } }
+  ],
+  "interrupts": [
+    { "id": "bomb",           "name": "BOMB!",           "text": "Play any time. Cancel the card being played.", "copies": 5, "effect": { "kind": "cancel" } }
+  ]
+}

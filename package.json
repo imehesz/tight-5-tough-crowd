@@ -1,0 +1,21 @@
+{
+  "name": "tight5-tough-crowd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tight 5: Tough Crowd - a turn-based comedy booking card game",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test/sim.js 300",
+    "test:ui": "node test/ui-smoke.mjs && node test/ui-drag.mjs && node test/ui-controls.mjs && node test/ui-interrupt.mjs && node test/ui-playthrough.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.8.0",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  }
+}

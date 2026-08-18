@@ -1,0 +1,9 @@
+{
+  "_comment": "Match tuning. Edit and reload -- no rebuild needed.",
+  "win_points": 5,
+  "starting_hand": 5,
+  "hand_limit": 7,
+  "comedians_per_match": 30,
+  "bomb_timer_seconds": 6,
+  "ai_think_ms": 900
+}
