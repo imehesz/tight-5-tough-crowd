@@ -16,7 +16,7 @@ export function makeButton(scene, x, y, label, onClick, opts = {}) {
   const c = scene.add.container(x, y);
   const bg = scene.add.rectangle(0, 0, w, h, fill, 1).setStrokeStyle(3, stroke);
   const text = scene.add.text(0, 0, label, {
-    ...FONT.title, fontSize: `${opts.fontSize ?? 26}px`, color, align: 'center',
+    ...FONT.title, fontSize: `${opts.fontSize ?? 22}px`, color, align: 'center',
   }).setOrigin(0.5);
   c.add([bg, text]);
 
@@ -51,10 +51,10 @@ export function makeLogo(scene, x, y, scale = 1) {
   const cy = (panelCY - 0.5) * h;
 
   c.add(scene.add.text(0, cy - h * 0.085, 'TIGHT 5', {
-    ...FONT.title, fontSize: `${Math.round(h * 0.155)}px`, color: '#ffd76a',
+    ...FONT.title, fontSize: `${Math.round(h * 0.145)}px`, color: '#ffd76a',
   }).setOrigin(0.5));
   c.add(scene.add.text(0, cy + h * 0.082, 'TOUGH CROWD', {
-    ...FONT.title, fontSize: `${Math.round(h * 0.11)}px`, color: '#f4efe6',
+    ...FONT.title, fontSize: `${Math.round(h * 0.095)}px`, color: '#f4efe6',
   }).setOrigin(0.5));
 
   return c;
@@ -73,10 +73,10 @@ export function makeBackdrop(scene, W, H, key = 'board_bg', alpha = 0.32) {
 /** Standard page heading + BACK button used by Settings and About. */
 export function makePageChrome(scene, W, H, title, onBack) {
   scene.add.text(W / 2, 62, title, {
-    ...FONT.title, fontSize: '40px', color: '#f2c14e',
+    ...FONT.title, fontSize: '30px', color: '#f2c14e',
   }).setOrigin(0.5);
   scene.add.rectangle(W / 2, 96, 420, 2, COLORS.panelEdge);
-  const back = makeButton(scene, W / 2, H - 60, 'BACK', onBack, { width: 220, height: 58, fontSize: 22 });
+  const back = makeButton(scene, W / 2, H - 60, 'BACK', onBack, { width: 220, height: 58, fontSize: 20 });
   scene.input.keyboard.once('keydown-ESC', onBack);
   return back;
 }

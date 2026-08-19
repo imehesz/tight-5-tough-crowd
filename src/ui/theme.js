@@ -46,7 +46,19 @@ export const CARD = {
   stage: { w: 104, h: 155 },
 };
 
+export const FONT_FAMILY = 'Press Start 2P';
+
+/**
+ * Press Start 2P ships a single 400 weight, so synthesized bold/italic smears
+ * the pixel grid -- emphasis is done with colour and size instead.
+ *
+ * It is also monospace at ~1em per glyph, roughly TWICE the average width of a
+ * proportional UI font. Every size below is picked against that: a string of N
+ * characters is about N x fontSize wide. Budget for it before adding copy.
+ */
+const STACK = `"${FONT_FAMILY}", "Courier New", monospace`;
+
 export const FONT = {
-  title: { fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'bold' },
-  body:  { fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+  title: { fontFamily: STACK },
+  body:  { fontFamily: STACK },
 };

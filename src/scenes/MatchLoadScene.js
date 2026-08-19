@@ -22,7 +22,7 @@ export default class MatchLoadScene extends Phaser.Scene {
     }
 
     this.add.text(W / 2, H / 2 - 46, `Booking ${needed.size} comedians...`, {
-      ...FONT.body, fontSize: '17px', color: COLORS.dim,
+      ...FONT.body, fontSize: '12px', color: COLORS.dim,
     }).setOrigin(0.5);
 
     const barW = 420;

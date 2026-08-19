@@ -34,10 +34,10 @@ export default class BootScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor(COLORS.bg);
     const barW = 420;
     this.add.text(W / 2, H / 2 - 60, 'TIGHT 5: TOUGH CROWD', {
-      ...FONT.title, fontSize: '34px', color: '#f2c14e',
+      ...FONT.title, fontSize: '22px', color: '#f2c14e',
     }).setOrigin(0.5);
     this.add.text(W / 2, H / 2 + 40, 'Checking the mic...', {
-      ...FONT.body, fontSize: '15px', color: COLORS.dim,
+      ...FONT.body, fontSize: '11px', color: COLORS.dim,
     }).setOrigin(0.5);
 
     this.add.rectangle(W / 2, H / 2, barW, 16).setStrokeStyle(2, COLORS.panelEdge);

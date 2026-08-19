@@ -170,6 +170,27 @@ Both cost real debugging time; don't undo them by accident.
 
 ---
 
+## Type
+
+The whole UI is set in **Press Start 2P**, self-hosted from
+`public/assets/fonts/` (12KB latin subset) so there is no runtime dependency on
+Google's CDN.
+
+Two things to know before touching any text:
+
+1. **Canvas does not wait for webfonts.** If Phaser boots first, every label is
+   measured and drawn in the fallback and never re-renders. `src/main.js` awaits
+   `document.fonts.load()` before constructing the game — keep that.
+2. **It is monospace at ~1em per glyph**, roughly twice the average width of a
+   proportional UI font. A string of N characters is about `N x fontSize` wide,
+   so budget width by character count, not by eye. It also ships a single 400
+   weight: synthesized bold/italic smears the pixel grid, so emphasis is done
+   with colour and size instead. Card rules text is deliberately terse for this
+   reason, and tag chips compute their own font size from the character count so
+   a double-tagged act still fits the frame.
+
+---
+
 ## Art
 
 Comedian portraits are the 200×200 head sprites from **Tight 5 FIGHT!**

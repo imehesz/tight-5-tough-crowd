@@ -21,21 +21,21 @@ export default class GameOverScene extends Phaser.Scene {
       .setStrokeStyle(4, won ? COLORS.gold : COLORS.bad));
 
     panel.add(this.add.text(0, -100, won ? 'YOU KILLED.' : 'YOU BOMBED.', {
-      ...FONT.title, fontSize: '58px', color: won ? '#f2c14e' : '#e0534f',
+      ...FONT.title, fontSize: '34px', color: won ? '#f2c14e' : '#e0534f',
     }).setOrigin(0.5));
 
     panel.add(this.add.text(0, -34, won
       ? `You booked the Tight 5 at ${venue.name}.`
       : `The House booked the Tight 5 at ${venue.name}.`, {
-      ...FONT.body, fontSize: '18px', color: '#e8e2f2',
+      ...FONT.body, fontSize: '12px', color: '#e8e2f2',
     }).setOrigin(0.5));
 
     panel.add(this.add.text(0, 26, `YOU  ${scores[0]}    —    THE HOUSE  ${scores[1]}`, {
-      ...FONT.title, fontSize: '30px', color: '#ffffff',
+      ...FONT.title, fontSize: '17px', color: '#ffffff',
     }).setOrigin(0.5));
 
     panel.add(this.add.text(0, 76, venue.rules_text, {
-      ...FONT.body, fontSize: '13px', color: COLORS.dim, align: 'center',
+      ...FONT.body, fontSize: '10px', color: COLORS.dim, align: 'center',
       wordWrap: { width: 600 },
     }).setOrigin(0.5));
 

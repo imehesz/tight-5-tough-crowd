@@ -12,8 +12,8 @@ export default class MenuScene extends Phaser.Scene {
     logo.setScale(0.92).setAlpha(0);
     this.tweens.add({ targets: logo, scale: 1, alpha: 1, duration: 420, ease: 'Back.easeOut' });
 
-    this.add.text(W / 2, 292, 'Book five comedians before The House does.', {
-      ...FONT.body, fontSize: '17px', color: '#cdc3dd', fontStyle: 'italic',
+    this.add.text(W / 2, 292, 'Book five before The House does.', {
+      ...FONT.body, fontSize: '13px', color: '#cdc3dd'
     }).setOrigin(0.5);
 
     const items = [
@@ -30,7 +30,7 @@ export default class MenuScene extends Phaser.Scene {
 
     const version = (this.cache.text.get('version') || '').trim() || '0.1.dev';
     this.add.text(W / 2, H - 26, `A Tight 5 Game - v.${version}`, {
-      ...FONT.body, fontSize: '12px', color: COLORS.dim,
+      ...FONT.body, fontSize: '10px', color: COLORS.dim
     }).setOrigin(0.5);
   }
 }

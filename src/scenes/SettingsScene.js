@@ -15,18 +15,18 @@ export default class SettingsScene extends Phaser.Scene {
       .setStrokeStyle(2, COLORS.panelEdge));
 
     panel.add(this.add.text(0, -52, 'Nothing to tune here yet.', {
-      ...FONT.title, fontSize: '26px', color: '#f4efe6',
+      ...FONT.title, fontSize: '18px', color: '#f4efe6'
     }).setOrigin(0.5));
 
     panel.add(this.add.text(0, 12,
       'Match settings live in public/data/config.json for now \u2014\n' +
       'points to win, hand size, deck size, the BOMB! timer.', {
-        ...FONT.body, fontSize: '15px', color: COLORS.dim,
-        align: 'center', lineSpacing: 6,
+        ...FONT.body, fontSize: '11px', color: COLORS.dim,
+        align: 'center', lineSpacing: 6
       }).setOrigin(0.5));
 
     panel.add(this.add.text(0, 78, 'Sound, difficulty and controls will land here.', {
-      ...FONT.body, fontSize: '13px', color: '#7f7791', fontStyle: 'italic',
+      ...FONT.body, fontSize: '10px', color: '#7f7791'
     }).setOrigin(0.5));
   }
 }

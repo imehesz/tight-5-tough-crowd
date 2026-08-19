@@ -34,34 +34,34 @@ export default class VenueScene extends Phaser.Scene {
     card.add(plate);
 
     card.add(this.add.text(0, -122, "TONIGHT YOU'RE FIGHTING FOR", {
-      ...FONT.body, fontSize: '17px', color: COLORS.dim, letterSpacing: 3,
+      ...FONT.body, fontSize: '12px', color: COLORS.dim, letterSpacing: 3
     }).setOrigin(0.5));
 
     card.add(this.add.text(0, -70, venue.name.toUpperCase(), {
-      ...FONT.title, fontSize: '54px', color: '#f2c14e',
+      ...FONT.title, fontSize: '34px', color: '#f2c14e'
     }).setOrigin(0.5));
 
     card.add(this.add.text(0, -18, venue.tagline, {
-      ...FONT.body, fontSize: '17px', color: '#cdc3dd', fontStyle: 'italic',
+      ...FONT.body, fontSize: '12px', color: '#cdc3dd'
     }).setOrigin(0.5));
 
     card.add(this.add.rectangle(0, 16, 620, 2, COLORS.panelEdge));
 
     card.add(this.add.text(0, 60, venue.rules_text, {
-      ...FONT.body, fontSize: '22px', color: '#ffffff', fontStyle: 'bold',
-      align: 'center', wordWrap: { width: 660 },
+      ...FONT.body, fontSize: '14px', color: '#ffffff',
+      align: 'center', wordWrap: { width: 660 }
     }).setOrigin(0.5));
 
     card.add(this.add.text(0, 122, `House rules: first to ${engine.data.config.win_points} points on stage wins.`, {
-      ...FONT.body, fontSize: '14px', color: COLORS.dim,
+      ...FONT.body, fontSize: '10px', color: COLORS.dim
     }).setOrigin(0.5));
 
     card.setScale(0.9).setAlpha(0);
     this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 420, ease: 'Back.easeOut' });
 
     const go = this.add.text(W / 2, H - 74, 'TAP TO START THE SHOW', {
-      ...FONT.body, fontSize: '20px', color: '#f2c14e', fontStyle: 'bold',
-      backgroundColor: '#2a1f42', padding: { x: 26, y: 14 },
+      ...FONT.body, fontSize: '16px', color: '#f2c14e',
+      backgroundColor: '#2a1f42', padding: { x: 26, y: 14 }
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
     this.tweens.add({ targets: go, alpha: { from: 1, to: 0.5 }, duration: 800, yoyo: true, repeat: -1 });

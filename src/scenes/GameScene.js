@@ -68,14 +68,14 @@ export default class GameScene extends Phaser.Scene {
     const plaque = this.add.container(228, LAYOUT.midY);
     plaque.add(this.add.rectangle(0, 0, 400, 96, COLORS.panel, 0.92).setStrokeStyle(2, COLORS.gold));
     plaque.add(this.add.text(-186, -34, 'TONIGHT AT', {
-      ...FONT.body, fontSize: '11px', color: COLORS.dim,
+      ...FONT.body, fontSize: '9px', color: COLORS.dim,
     }).setOrigin(0, 0.5));
     plaque.add(this.add.text(-186, -14, venue.name.toUpperCase(), {
-      ...FONT.title, fontSize: '21px', color: '#f2c14e',
+      ...FONT.title, fontSize: '15px', color: '#f2c14e',
     }).setOrigin(0, 0.5));
     plaque.add(this.add.text(-186, 22, venue.rules_text, {
-      ...FONT.body, fontSize: '12px', color: '#e8e2f2',
-      wordWrap: { width: 372 },
+      ...FONT.body, fontSize: '9px', color: '#e8e2f2',
+      lineSpacing: 6, wordWrap: { width: 372 },
     }).setOrigin(0, 0.5));
 
     // Deck + discard.
@@ -84,17 +84,17 @@ export default class GameScene extends Phaser.Scene {
 
     // Rolling play-by-play.
     this.logText = this.add.text(470, LAYOUT.midY - 38, '', {
-      ...FONT.body, fontSize: '12px', color: '#cdc3dd',
-      lineSpacing: 4, wordWrap: { width: 570 },
+      ...FONT.body, fontSize: '9px', color: '#cdc3dd',
+      lineSpacing: 8, wordWrap: { width: 570 },
     });
 
     // Score badges.
-    this.foeScoreText = this.makeScoreBadge(66, LAYOUT.foeStageY, 'THE HOUSE');
+    this.foeScoreText = this.makeScoreBadge(66, LAYOUT.foeStageY, 'HOUSE');
     this.myScoreText = this.makeScoreBadge(66, LAYOUT.myStageY, 'YOU');
 
     // Opponent hand counter.
     this.foeHandText = this.add.text(W - 20, 18, '', {
-      ...FONT.body, fontSize: '13px', color: COLORS.dim,
+      ...FONT.body, fontSize: '10px', color: COLORS.dim,
     }).setOrigin(1, 0);
 
     this.buildPlayButton();
@@ -102,7 +102,7 @@ export default class GameScene extends Phaser.Scene {
 
     // Sits under the play-by-play: the bottom of the screen belongs to the hand.
     this.statusText = this.add.text(470, LAYOUT.midY + 44, '', {
-      ...FONT.body, fontSize: '13px', color: '#f2c14e',
+      ...FONT.body, fontSize: '9px', color: '#f2c14e',
     }).setOrigin(0, 0.5);
   }
 
@@ -113,10 +113,10 @@ export default class GameScene extends Phaser.Scene {
     } else {
       c.add(this.add.rectangle(0, -8, 64, 96, 0x3b2a5c).setStrokeStyle(2, COLORS.gold));
     }
-    c.add(this.add.text(0, 48, label, { ...FONT.body, fontSize: '10px', color: COLORS.dim }).setOrigin(0.5));
+    c.add(this.add.text(0, 48, label, { ...FONT.body, fontSize: '8px', color: COLORS.dim }).setOrigin(0.5));
     c.add(this.add.circle(0, -8, 21, 0x000000, 0.62));
     const count = this.add.text(0, -8, '', {
-      ...FONT.title, fontSize: '22px', color: '#ffffff',
+      ...FONT.title, fontSize: '16px', color: '#ffffff',
     }).setOrigin(0.5);
     c.add(count);
     return count;
@@ -125,11 +125,11 @@ export default class GameScene extends Phaser.Scene {
   makeScoreBadge(x, y, who) {
     const c = this.add.container(x, y);
     c.add(this.add.circle(0, 0, 44, COLORS.panel, 0.94).setStrokeStyle(3, COLORS.gold));
-    c.add(this.add.text(0, -34, who, { ...FONT.body, fontSize: '10px', color: COLORS.dim }).setOrigin(0.5));
-    const t = this.add.text(0, 4, '0', { ...FONT.title, fontSize: '38px', color: '#f2c14e' }).setOrigin(0.5);
+    c.add(this.add.text(0, -34, who, { ...FONT.body, fontSize: '7px', color: COLORS.dim }).setOrigin(0.5));
+    const t = this.add.text(0, 4, '0', { ...FONT.title, fontSize: '26px', color: '#f2c14e' }).setOrigin(0.5);
     c.add(t);
     c.add(this.add.text(0, 30, `of ${this.config.win_points}`, {
-      ...FONT.body, fontSize: '10px', color: COLORS.dim,
+      ...FONT.body, fontSize: '7px', color: COLORS.dim,
     }).setOrigin(0.5));
     return t;
   }
@@ -140,7 +140,7 @@ export default class GameScene extends Phaser.Scene {
     this.playBtn = this.add.container(x, y);
     const bg = this.add.rectangle(0, 0, 162, 72, 0x1f3a2a, 1).setStrokeStyle(3, COLORS.good);
     const label = this.add.text(0, 0, 'PLAY CARD', {
-      ...FONT.title, fontSize: '19px', color: '#8ff0ad', align: 'center',
+      ...FONT.title, fontSize: '14px', color: '#8ff0ad', align: 'center',
       wordWrap: { width: 150 },
     }).setOrigin(0.5);
     this.playBtn.add([bg, label]);
@@ -159,7 +159,7 @@ export default class GameScene extends Phaser.Scene {
     this.endBtn = this.add.container(x, y);
     const bg = this.add.rectangle(0, 0, 162, 72, 0x2a1f42, 1).setStrokeStyle(3, COLORS.gold);
     const label = this.add.text(0, 0, 'END TURN', {
-      ...FONT.title, fontSize: '19px', color: '#f2c14e', align: 'center',
+      ...FONT.title, fontSize: '14px', color: '#f2c14e', align: 'center',
     }).setOrigin(0.5);
     this.endBtn.add([bg, label]);
     this.endBtnLabel = label;
@@ -241,7 +241,7 @@ export default class GameScene extends Phaser.Scene {
       const py = -h / 2 + 16 + i * 17;
       const dot = this.add.circle(w / 2 - 9, py, 7, p.color).setStrokeStyle(2, 0x000000, 0.5);
       const txt = this.add.text(w / 2 - 9, py, p.sign, {
-        ...FONT.title, fontSize: '11px', color: '#ffffff',
+        ...FONT.title, fontSize: '9px', color: '#ffffff',
       }).setOrigin(0.5);
       view.inner.add(dot); view.inner.add(txt);
       dot.setInteractive({ useHandCursor: true })
@@ -528,7 +528,7 @@ export default class GameScene extends Phaser.Scene {
 
     c.add(this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.72).setInteractive());
     c.add(this.add.text(W / 2, 150, 'THE HOUSE IS PLAYING', {
-      ...FONT.body, fontSize: '16px', color: COLORS.dim,
+      ...FONT.body, fontSize: '11px', color: COLORS.dim,
     }).setOrigin(0.5));
 
     const preview = new CardView(this, W / 2, 300, pending.card, 150, 224, {});
@@ -536,12 +536,12 @@ export default class GameScene extends Phaser.Scene {
     this.tweens.add({ targets: preview, scale: { from: 0.85, to: 1 }, duration: 260, ease: 'Back.easeOut' });
 
     c.add(this.add.text(W / 2, 440, 'BOMB IT?', {
-      ...FONT.title, fontSize: '44px', color: '#ef8a3c',
+      ...FONT.title, fontSize: '30px', color: '#ef8a3c',
     }).setOrigin(0.5));
 
     const seconds = this.config.bomb_timer_seconds;
     const timerText = this.add.text(W / 2, 486, `${seconds}`, {
-      ...FONT.title, fontSize: '26px', color: '#f4efe6',
+      ...FONT.title, fontSize: '20px', color: '#f4efe6',
     }).setOrigin(0.5);
     c.add(timerText);
 
@@ -580,7 +580,7 @@ export default class GameScene extends Phaser.Scene {
   makeButton(x, y, label, color, onClick) {
     const c = this.add.container(x, y);
     const bg = this.add.rectangle(0, 0, 220, 62, color, 1).setStrokeStyle(3, 0x000000, 0.35);
-    const t = this.add.text(0, 0, label, { ...FONT.title, fontSize: '21px', color: '#ffffff' }).setOrigin(0.5);
+    const t = this.add.text(0, 0, label, { ...FONT.title, fontSize: '15px', color: '#ffffff' }).setOrigin(0.5);
     c.add([bg, t]);
     bg.setInteractive({ useHandCursor: true })
       .on('pointerover', () => bg.setScale(1.04))
@@ -597,9 +597,9 @@ export default class GameScene extends Phaser.Scene {
       c.add(b);
       this.tweens.add({ targets: b, scale: 1.1, alpha: 0, duration: 800, ease: 'Cubic.easeOut' });
     }
-    const t = this.add.text(0, 0, 'BOMBED!', { ...FONT.title, fontSize: '58px', color: '#ffffff' }).setOrigin(0.5);
+    const t = this.add.text(0, 0, 'BOMBED!', { ...FONT.title, fontSize: '40px', color: '#ffffff' }).setOrigin(0.5);
     const sub = this.add.text(0, 52, `${card.name} never happened`, {
-      ...FONT.body, fontSize: '16px', color: '#f4efe6',
+      ...FONT.body, fontSize: '11px', color: '#f4efe6',
     }).setOrigin(0.5);
     c.add([t, sub]);
     this.tweens.add({
@@ -613,7 +613,7 @@ export default class GameScene extends Phaser.Scene {
     this.thinkBanner = this.add.container(W / 2, 250).setDepth(150);
     this.thinkBanner.add(this.add.rectangle(0, 0, 460, 54, 0x2a1f42, 0.95).setStrokeStyle(2, COLORS.gold));
     this.thinkBanner.add(this.add.text(0, 0, msg, {
-      ...FONT.body, fontSize: '17px', color: '#f2c14e',
+      ...FONT.body, fontSize: '12px', color: '#f2c14e',
     }).setOrigin(0.5));
   }
   hideThinkingBanner() { this.thinkBanner?.destroy(); this.thinkBanner = null; }
@@ -627,8 +627,9 @@ export default class GameScene extends Phaser.Scene {
     this.toast?.destroy();
     this.toast = this.add.container(W / 2, 470).setDepth(180);
     const t = this.add.text(0, 0, msg, {
-      ...FONT.body, fontSize: '15px', color: '#ffffff',
+      ...FONT.body, fontSize: '11px', color: '#ffffff',
       backgroundColor: '#8a2331', padding: { x: 16, y: 10 },
+      align: 'center', lineSpacing: 7, wordWrap: { width: 520 },
     }).setOrigin(0.5);
     this.toast.add(t);
     this.tweens.add({
@@ -641,9 +642,9 @@ export default class GameScene extends Phaser.Scene {
     this.hideTooltip();
     if (!msg) return;
     this.tooltip = this.add.text(x, y, msg, {
-      ...FONT.body, fontSize: '12px', color: '#f4efe6',
+      ...FONT.body, fontSize: '9px', color: '#f4efe6',
       backgroundColor: '#1a1428', padding: { x: 10, y: 7 },
-      wordWrap: { width: 240 },
+      align: 'center', lineSpacing: 6, wordWrap: { width: 260 },
     }).setOrigin(0.5, 1).setDepth(190);
   }
   hideTooltip() { this.tooltip?.destroy(); this.tooltip = null; }

@@ -90,13 +90,18 @@ export default class CardView extends Phaser.GameObjects.Container {
       this.inner.add(this.scene.add.circle(pcx, py0 + ph * 0.36, headBox * 0.3, 0x000000, 0.35));
     }
 
-    // Tag chips along the bottom of the art panel.
+    // Tag chips along the bottom of the art panel. Press Start 2P is monospace
+    // at ~1em per glyph, so chip width is driven by character count and the font
+    // shrinks when an act carries two tags.
     const tags = this.card.tags || [];
     if (tags.length) {
-      const chipH = Math.max(11, ph * 0.115);
-      const fs = Math.max(7, Math.round(chipH * 0.62));
+      const chipH = Math.max(10, ph * 0.105);
       const gap = 3;
-      const widths = tags.map((t) => Math.max(chipH * 1.6, t.length * fs * 0.62 + 8));
+      const pad = 6;
+      const chars = tags.reduce((n, t) => n + t.length, 0);
+      const budget = pw - gap * (tags.length - 1) - pad * tags.length;
+      const fs = Math.max(5, Math.min(Math.round(chipH * 0.55), Math.floor(budget / Math.max(chars, 1))));
+      const widths = tags.map((t) => t.length * fs + pad);
       const total = widths.reduce((a, b) => a + b, 0) + gap * (tags.length - 1);
       let cx = pcx - total / 2;
       tags.forEach((t, i) => {
@@ -108,7 +113,7 @@ export default class CardView extends Phaser.GameObjects.Container {
         this.inner.add(
           this.scene.add
             .text(cx + cw / 2, py0 + ph * 0.86, t.toUpperCase(), {
-              ...FONT.body, fontSize: `${fs}px`, color: '#ffffff', fontStyle: 'bold',
+              ...FONT.body, fontSize: `${fs}px`, color: '#ffffff'
             })
             .setOrigin(0.5)
         );
@@ -118,37 +123,38 @@ export default class CardView extends Phaser.GameObjects.Container {
   }
 
   buildSupport(px0, py0, pw, ph, pcx, type) {
-    const badgeSize = ph * 0.36;
+    const badgeSize = ph * 0.30;
     if (this.has(type.badge)) {
-      const b = this.scene.add.image(pcx, py0 + ph * 0.26, type.badge);
+      const b = this.scene.add.image(pcx, py0 + ph * 0.22, type.badge);
       b.setScale(Math.min(badgeSize / b.width, badgeSize / b.height));
       this.inner.add(b);
     } else {
-      this.inner.add(this.scene.add.circle(pcx, py0 + ph * 0.26, badgeSize * 0.4, type.color).setStrokeStyle(2, 0xffffff));
+      this.inner.add(this.scene.add.circle(pcx, py0 + ph * 0.22, badgeSize * 0.4, type.color).setStrokeStyle(2, 0xffffff));
     }
 
     // Type label under the badge.
     this.inner.add(
       this.scene.add
-        .text(pcx, py0 + ph * 0.5, type.label, {
+        .text(pcx, py0 + ph * 0.47, type.label, {
           ...FONT.body,
-          fontSize: `${Math.max(7, Math.round(ph * 0.075))}px`,
-          color: '#ffffff', fontStyle: 'bold',
+          fontSize: `${Math.max(6, Math.round(ph * 0.058))}px`,
+          color: '#ffffff'
         })
         .setOrigin(0.5)
-        .setAlpha(0.85)
+        .setAlpha(0.9)
     );
 
     // Rules text. Hidden on the small stage cards, where there is no room.
     if (ph > 90 && this.card.text) {
       this.inner.add(
         this.scene.add
-          .text(pcx, py0 + ph * 0.74, this.card.text, {
+          .text(pcx, py0 + ph * 0.72, this.card.text, {
             ...FONT.body,
-            fontSize: `${Math.max(8, Math.round(ph * 0.072))}px`,
+            fontSize: `${Math.max(6, Math.round(ph * 0.05))}px`,
             color: '#f4efe6',
             align: 'center',
-            wordWrap: { width: pw - 6 },
+            lineSpacing: Math.round(ph * 0.028),
+            wordWrap: { width: pw - 8 }
           })
           .setOrigin(0.5)
       );
@@ -164,13 +170,13 @@ export default class CardView extends Phaser.GameObjects.Container {
 
     const name = this.card.name || '';
     // Long names shrink rather than wrap -- one clean line reads better here.
-    let fs = Math.max(8, Math.round(h * 0.052));
-    if (name.length > 14) fs = Math.max(7, Math.round(fs * 0.82));
-    if (name.length > 20) fs = Math.max(6, Math.round(fs * 0.85));
+    // Width is char-count driven on a monospace face; size to what fits.
+    let fs = Math.max(5, Math.min(Math.round(h * 0.045),
+                                  Math.floor((plateW - 8) / Math.max(name.length, 1))));
 
     const label = this.scene.add
       .text(0, y, name.toUpperCase(), {
-        ...FONT.title, fontSize: `${fs}px`, color: '#ffffff', align: 'center',
+        ...FONT.title, fontSize: `${fs}px`, color: '#ffffff', align: 'center'
       })
       .setOrigin(0.5);
     if (label.width > plateW - 6) label.setScale((plateW - 6) / label.width);
@@ -194,7 +200,7 @@ export default class CardView extends Phaser.GameObjects.Container {
     this.inner.add(
       this.scene.add
         .text(x, y, String(pts), {
-          ...FONT.title, fontSize: `${Math.round(r * 1.25)}px`, color: '#221a11',
+          ...FONT.title, fontSize: `${Math.round(r * 1.0)}px`, color: '#221a11'
         })
         .setOrigin(0.5)
     );
@@ -212,7 +218,7 @@ export default class CardView extends Phaser.GameObjects.Container {
     this.inner.addAt(this.glow, 0);
     this.glowTween = this.scene.tweens.add({
       targets: this.glow, alpha: { from: 1, to: 0.25 },
-      duration: 620, yoyo: true, repeat: -1,
+      duration: 620, yoyo: true, repeat: -1
     });
   }
 
@@ -224,7 +230,7 @@ export default class CardView extends Phaser.GameObjects.Container {
   setLift(dy, scale = 1, duration = 130) {
     this.scene.tweens.killTweensOf(this.inner);
     this.scene.tweens.add({
-      targets: this.inner, y: dy, scaleX: scale, scaleY: scale, duration, ease: 'Quad.easeOut',
+      targets: this.inner, y: dy, scaleX: scale, scaleY: scale, duration, ease: 'Quad.easeOut'
     });
   }
 }
